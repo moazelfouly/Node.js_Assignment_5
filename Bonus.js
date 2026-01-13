@@ -1,18 +1,5 @@
-/**
- * @param {string[]} strs
- * @return {string}
- */
-var longestCommonPrefix = function(strs) {
-    if (strs.length === 0) return "";
-    
-    let prefix = strs[0];
-    
-    for (let i = 1; i < strs.length; i++) {
-        while (strs[i].indexOf(prefix) !== 0) {
-            prefix = prefix.slice(0, -1);
-            if (prefix === "") return "";
-        }
-    }
-    
-    return prefix;
-};
+// SELECT V.customer_id, COUNT(*) as count_no_trans
+// FROM Visits V LEFT JOIN Transactions T
+// ON V.visit_id = T.visit_id
+// WHERE T.visit_id IS NULL
+// GROUP BY V.customer_id;
